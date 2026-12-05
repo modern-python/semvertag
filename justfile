@@ -45,10 +45,3 @@ publish:
 
 docs-build:
     uvx --from zensical==0.1.5 zensical build --strict
-
-docs-validate:
-    #!/usr/bin/env sh
-    set -eu
-    output_dir="$(mktemp -d)"
-    trap 'rm -rf "$output_dir"' EXIT
-    uvx --with-requirements docs/requirements.txt mkdocs build --strict --site-dir "$output_dir"
