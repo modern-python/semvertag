@@ -43,6 +43,12 @@ publish:
     uv build
     uv publish
 
-# Strict local docs build (no deploy). Mirrors CI's link/strict checks.
 docs-build:
-    uvx --with-requirements docs/requirements.txt mkdocs build --strict
+    uvx --from zensical==0.1.5 zensical build --strict
+
+docs-validate:
+    #!/usr/bin/env sh
+    set -eu
+    output_dir="$(mktemp -d)"
+    trap 'rm -rf "$output_dir"' EXIT
+    uvx --with-requirements docs/requirements.txt mkdocs build --strict --site-dir "$output_dir"
