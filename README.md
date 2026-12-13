@@ -20,6 +20,10 @@
 
 Auto-tag your GitLab or GitHub repository with semantic version tags from CI. One tool covers both providers and offers two bump strategies.
 
+<p align="center">
+  <img src="docs/assets/semvertag-sticker.png" alt="semvertag sticker" width="240">
+</p>
+
 ## Install
 
 ```sh
